@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อร่ามตา — ARAMTA Thai Kitchen & Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --gold: #C9932A;
+      --gold-light: #E8B84B;
+      --gold-pale: #F5E6C3;
+      --dark: #1A1008;
+      --deep: #2D1A0A;
+      --warm: #4A2C12;
+      --cream: #FAF5EC;
+      --red: #8B1A1A;
+      --green: #2C5530;
+      --text: #2D1A0A;
+      --text-light: #6B4C2A;
+      --white: #FEFEFE;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== STICKY NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26, 16, 8, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(201, 147, 42, 0.3);
+    }
+    nav.scrolled {
+      padding: 0 2rem;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      display: block;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: -4px;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve {
+      background: var(--gold);
+      color: var(--dark) !important;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600 !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-reserve:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+    .nav-reserve::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* ===== HERO SECTION ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(26,16,8,0.3) 0%, rgba(26,16,8,0.65) 100%),
+        url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.0); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: fadeUp 1s ease 0.5s both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      animation: fadeUp 1s ease 0.6s both;
+    }
+    .hero-title-th {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--gold-pale);
+      letter-spacing: 0.3em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease 0.7s both;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.9s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.9rem 2.2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,147,42,0.4);
+    }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.6);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 2px;
+      background: transparent;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s ease infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(201,147,42,0.8), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.9;
+      max-width: 600px;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1.2rem 0 2rem;
+    }
+
+    /* ===== SECTION 2: ABOUT / HEADING ===== */
+    #about {
+      background: var(--white);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+    .about-badge strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+    }
+    .about-badge span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .feature-item h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--dark);
+    }
+    .feature-item p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* ===== SECTION 3: GALLERY ===== */
+    #gallery {
+      background: var(--dark);
+    }
+    #gallery .section-title { color: var(--white); }
+    #gallery .section-desc { color: rgba(255,255,255,0.55); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .gallery-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: block;
+    }
+    .gallery-item:first-child img { height: 380px; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,16,8,0.85) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-text {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      transform: translateY(10px);
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover .gallery-overlay-text { transform: translateY(0); }
+
+    /* ===== SECTION 4: MENU CARDS ===== */
+    #menu {
+      background: var(--cream);
+    }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    .card-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .card:hover .card-img img { transform: scale(1.05); }
+    .card-badge {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 1.3rem;
+    }
+    .card-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .card-btn {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      padding: 0.45rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .card-btn:hover { background: var(--gold); color: var(--dark); }
+
+    /* ===== SECTION 5: CAFE EXPERIENCE ===== */
+    #cafe {
+      background: var(--deep);
+      position: relative;
+      overflow: hidden;
+    }
+    #cafe::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,147,42,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #cafe .section-title { color: var(--white); }
+    #cafe .section-desc { color: rgba(255,255,255,0.55); }
+    .cafe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .cafe-drinks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .cafe-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,147,42,0.15);
+      border-radius: 4px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    .cafe-card:hover {
+      background: rgba(201,147,42,0.08);
+      border-color: rgba(201,147,42,0.4);
+      transform: translateY(-4px);
+    }
+    .cafe-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .cafe-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .cafe-card p { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+    .cafe-image { position: relative; }
+    .cafe-image img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .cafe-image-tag {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      padding: 4rem 1.5rem 2rem;
+      border-top: 1px solid rgba(201,147,42,0.2);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(201,147,42,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      transition: all 0.3s;
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      transform: translateY(-3px);
+    }
+    .footer-col h5 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      padding: 0.35rem 0;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .footer-col li:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-credits {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 48px; height: 48px;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(201,147,42,0.4);
+      transition: all 0.3s;
+    }
+    #back-to-top:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(201,147,42,0.5);
+    }
+    #back-to-top.visible { display: flex; animation: popIn 0.3s ease; }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== CSS ANIMATION / KEYFRAMES ===== */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MENU TABS ===== */
+    .menu-tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin: 2.5rem 0 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--white);
+      border: 1.5px solid rgba(201,147,42,0.25);
+      color: var(--text-light);
+      padding: 0.6rem 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.25s;
+    }
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(26,16,8,0.98);
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-wrap img { height: 350px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: 1 / -1; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .cafe-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 4rem 1rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: 1; }
+      .cafe-drinks { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STICKY NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        อร่ามตา
+        <span>ARAMTA RESTAURANT</span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">เรื่องราวเรา</a></li>
+        <li><a href="#gallery">แกลเลอรี่</a></li>
+        <li><a href="#menu">เมนู</a></li>
+        <li><a href="#cafe">คาเฟ่</a></li>
+        <li><a href="#footer" class="nav-reserve">จองโต๊ะ</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SECTION 1: HERO BANNER ===== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Authentic Thai Flavours Since 2010</p>
+      <h1 class="hero-title">อร่ามตา</h1>
+      <p class="hero-title-th">ARAMTA RESTAURANT</p>
+      <p class="hero-desc">สัมผัสรสชาติที่แท้จริงของไทย ด้วยวัตถุดิบสดใหม่ สูตรดั้งเดิม และบรรยากาศอบอุ่นราวบ้าน</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn-primary">ดูเมนูของเรา</a>
+        <a href="#about" class="btn-outline">เรียนรู้เพิ่มเติม</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ===== SECTION 2: HEADING & DESCRIPTION ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid fade-in-section">
+        <div class="about-image-wrap">
+          <img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=700&q=80" alt="Chef preparing Thai food" />
+          <div class="about-badge">
+            <strong>15</strong>
+            <span>ปีแห่ง<br/>ความอร่อย</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-label">เรื่องราวของเรา</p>
+          <h2 class="section-title">รสชาติที่รักษาไว้<br/>ตั้งแต่รุ่นสู่รุ่น</h2>
+          <div class="divider"></div>
+          <p class="section-desc">
+            อร่ามตาก่อตั้งขึ้นด้วยความรักและความหลงใหลในอาหารไทยแท้ เราเชื่อว่าทุกจาน คือการนำรสชาติบ้านกลับมาอีกครั้ง ด้วยวัตถุดิบที่คัดสรรจากเกษตรกรท้องถิ่น และสูตรที่สืบทอดมาจากแม่ครัวรุ่นคุณยาย
+          </p>
+          <div class="about-features">
+            <div class="feature-item">
+              <span class="feature-icon">🌿</span>
+              <div>
+                <h4>วัตถุดิบออร์แกนิก</h4>
+                <p>คัดสรรจากฟาร์มท้องถิ่นทุกวัน</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">👨‍🍳</span>
+              <div>
+                <h4>เชฟมืออาชีพ</h4>
+                <p>ประสบการณ์กว่า 20 ปี</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🏆</span>
+              <div>
+                <h4>รางวัลระดับชาติ</h4>
+                <p>Best Thai Restaurant 2023</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">☕</span>
+              <div>
+                <h4>คาเฟ่พรีเมียม</h4>
+                <p>กาแฟและเครื่องดื่มคัดพิเศษ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: GALLERY ===== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="fade-in-section">
+        <p class="section-label" style="color:var(--gold-light)">แกลเลอรี่</p>
+        <h2 class="section-title">ความงามในทุกจาน</h2>
+        <div class="divider"></div>
+        <p class="section-desc">จากสีสันที่สวยงามไปจนถึงกลิ่นหอมที่ล่องลอย ทุกเมนูคือผลงานชิ้นเอก</p>
+      </div>
+      <div class="gallery-grid fade-in-section">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=80" alt="Tom Yum Soup" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">ต้มยำกุ้ง — Tom Yum Kung</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80" alt="Pad Thai" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">ผัดไทย — Pad Thai</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=500&q=80" alt="Green Curry" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">แกงเขียวหวาน — Green Curry</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=500&q=80" alt="Mango Sticky Rice" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">ข้าวเหนียวมะม่วง — Mango Sticky Rice</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=500&q=80" alt="Cafe Interior" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">บรรยากาศคาเฟ่</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=500&q=80" alt="Thai Iced Tea" />
+          <div class="gallery-overlay"><span class="gallery-overlay-text">ชาไทย — Thai Tea</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: CONTENT CARDS (MENU) ===== -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header fade-in-section">
+        <div>
+          <p class="section-label">เมนูของเรา</p>
+          <h2 class="section-title">อาหารไทยแท้<br/>หลากหลายเมนู</h2>
+          <div class="divider"></div>
+          <p class="section-desc">คัดสรรเมนูยอดนิยมจากทุกภาค ทั้งอีสาน กลาง เหนือ และใต้</p>
+        </div>
+      </div>
+
+      <!-- Menu Tabs -->
+      <div class="menu-tabs fade-in-section">
+        <button class="tab-btn active" onclick="switchTab('somtam')">🥗 ส้มตำ & อีสาน</button>
+        <button class="tab-btn" onclick="switchTab('soup')">🍜 ซุป & ต้ม</button>
+        <button class="tab-btn" onclick="switchTab('main')">🍛 จานหลัก</button>
+        <button class="tab-btn" onclick="switchTab('noodle')">🍝 เส้น & ข้าว</button>
+        <button class="tab-btn" onclick="switchTab('dessert')">🍮 ของหวาน</button>
+      </div>
+
+      <!-- TAB: ส้มตำ & อีสาน -->
+      <div class="tab-content active" id="tab-somtam">
+        <div class="cards-grid fade-in-section">
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&q=80" alt="Som Tam Thai" />
+              <span class="card-badge">ขายดี</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ส้มตำ</p>
+              <h3 class="card-title">ส้มตำไทย</h3>
+              <p class="card-desc">ส้มตำมะละกอสดๆ รสเปรี้ยวหวานเค็ม ถั่วฝักยาว มะเขือเทศ กุ้งแห้ง</p>
+              <div class="card-footer"><span class="card-price">฿80</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=400&q=80" alt="Som Tam Poo" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ส้มตำ</p>
+              <h3 class="card-title">ส้มตำปูปลาร้า</h3>
+              <p class="card-desc">ส้มตำสไตล์อีสานแท้ ใส่ปูดอง ปลาร้า รสจัดจ้าน เผ็ดถึงใจ</p>
+              <div class="card-footer"><span class="card-price">฿90</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=400&q=80" alt="Som Tam Khao Pod" />
+              <span class="card-badge" style="background:var(--green)">Vegan</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ส้มตำ</p>
+              <h3 class="card-title">ส้มตำข้าวโพด</h3>
+              <p class="card-desc">ส้มตำข้าวโพดสดๆ หวานกรอบ รสเปรี้ยวจี๊ด ทานคู่ข้าวเหนียวได้เลย</p>
+              <div class="card-footer"><span class="card-price">฿75</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80" alt="Larb" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ยำ & ลาบ</p>
+              <h3 class="card-title">ลาบหมูสด</h3>
+              <p class="card-desc">ลาบหมูสดสไตล์อีสาน ใส่ข้าวคั่ว สมุนไพรสด รสเปรี้ยวเผ็ด</p>
+              <div class="card-footer"><span class="card-price">฿120</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Grilled Chicken" />
+              <span class="card-badge">เด่น</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ย่าง</p>
+              <h3 class="card-title">ไก่ย่างอีสาน</h3>
+              <p class="card-desc">ไก่ย่างหมักสมุนไพรสูตรลับ หนังกรอบ เนื้อนุ่ม เสิร์ฟกับส้มตำ</p>
+              <div class="card-footer"><span class="card-price">฿150</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1571167530149-c1105da4c2c0?w=400&q=80" alt="Sticky Rice" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ข้าว</p>
+              <h3 class="card-title">ข้าวเหนียวนึ่งสด</h3>
+              <p class="card-desc">ข้าวเหนียวนึ่งสดๆ หอมหวาน เหนียวนุ่มพอดีคำ เสิร์ฟคู่ทุกเมนูอีสาน</p>
+              <div class="card-footer"><span class="card-price">฿20</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&q=80" alt="Nam Tok" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ยำ & ลาบ</p>
+              <h3 class="card-title">น้ำตกหมู</h3>
+              <p class="card-desc">หมูย่างหั่นบางๆ คลุกน้ำตก รสเปรี้ยวเค็ม หอมข้าวคั่ว ใบสะระแหน่</p>
+              <div class="card-footer"><span class="card-price">฿130</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400&q=80" alt="Sai Krok" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ย่าง</p>
+              <h3 class="card-title">ไส้กรอกอีสาน</h3>
+              <p class="card-desc">ไส้กรอกหมักข้าวสไตล์อีสาน รสเปรี้ยวนิดๆ หอมหวาน ทานกับพริกสด</p>
+              <div class="card-footer"><span class="card-price">฿100</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ซุป & ต้ม -->
+      <div class="tab-content" id="tab-soup">
+        <div class="cards-grid fade-in-section">
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Tom Yum" />
+              <span class="card-badge">ขายดี</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ซุป</p>
+              <h3 class="card-title">ต้มยำกุ้งน้ำข้น</h3>
+              <p class="card-desc">ต้มยำกุ้งรสชาติกลมกล่อม เข้มข้น หอมตะไคร้และใบมะกรูด</p>
+              <div class="card-footer"><span class="card-price">฿180</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&q=80" alt="Tom Kha" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ซุป</p>
+              <h3 class="card-title">ต้มข่าไก่</h3>
+              <p class="card-desc">ต้มข่าหอมกลิ่นข่า มะพร้าว รสมันนุ่ม เปรี้ยวหอม ใส่เห็ดหอม</p>
+              <div class="card-footer"><span class="card-price">฿160</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80" alt="Kaeng Jeud" />
+              <span class="card-badge" style="background:var(--green)">Vegan</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ซุป</p>
+              <h3 class="card-title">แกงจืดเต้าหู้</h3>
+              <p class="card-desc">แกงจืดน้ำใสๆ เต้าหู้นิ่ม วุ้นเส้น ผักรวม รสกลมกล่อมไม่เค็มมาก</p>
+              <div class="card-footer"><span class="card-price">฿100</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80" alt="Tom Saap" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ซุป</p>
+              <h3 class="card-title">ต้มแซ่บซี่โครงหมู</h3>
+              <p class="card-desc">ต้มแซ่บซี่โครงหมูอ่อน รสจัดจ้านแบบอีสาน หอมตะไคร้ข่า</p>
+              <div class="card-footer"><span class="card-price">฿170</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: จานหลัก -->
+      <div class="tab-content" id="tab-main">
+        <div class="cards-grid fade-in-section">
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80" alt="Green Curry" />
+              <span class="card-badge">เด่น</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">แกง</p>
+              <h3 class="card-title">แกงเขียวหวานไก่</h3>
+              <p class="card-desc">แกงเขียวหวานสูตรโบราณ หอมมะกรูด เข้มข้น เผ็ดพอดีคำ</p>
+              <div class="card-footer"><span class="card-price">฿150</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80" alt="Massaman" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">แกง</p>
+              <h3 class="card-title">แกงมัสมั่นเนื้อ</h3>
+              <p class="card-desc">แกงมัสมั่นเนื้อตุ๋นนุ่ม มันฝรั่ง หอมใหญ่ รสเครื่องเทศหอมกรุ่น</p>
+              <div class="card-footer"><span class="card-price">฿180</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&q=80" alt="Pad Krapao" />
+              <span class="card-badge">ขายดี</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ผัด</p>
+              <h3 class="card-title">ผัดกระเพราหมูกรอบ</h3>
+              <p class="card-desc">ผัดกระเพราหมูกรอบทอดใหม่ ใส่ไข่ดาวราดข้าว เผ็ดหอมกระเพราสด</p>
+              <div class="card-footer"><span class="card-price">฿140</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&q=80" alt="Pad Ped" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ผัด</p>
+              <h3 class="card-title">ปลาทับทิมผัดเผ็ด</h3>
+              <p class="card-desc">ปลาทับทิมทอดกรอบ ผัดพริกแกงเผ็ดกลมกล่อม ใบมะกรูดหอม</p>
+              <div class="card-footer"><span class="card-price">฿220</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: เส้น & ข้าว -->
+      <div class="tab-content" id="tab-noodle">
+        <div class="cards-grid fade-in-section">
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1563379091339-03246963d651?w=400&q=80" alt="Pad Thai" />
+              <span class="card-badge">ขายดี</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">เส้น</p>
+              <h3 class="card-title">ผัดไทยกุ้งสด</h3>
+              <p class="card-desc">ผัดไทยสูตรดั้งเดิม เส้นเหนียวนุ่ม กุ้งสดตัวใหญ่ รสเปรี้ยวหวานกลมกล่อม</p>
+              <div class="card-footer"><span class="card-price">฿160</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1570275239925-4af0aa93a0dc?w=400&q=80" alt="Khao Man Gai" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ข้าว</p>
+              <h3 class="card-title">ข้าวมันไก่</h3>
+              <p class="card-desc">ข้าวมันไก่ต้ม เนื้อไก่นุ่มหนังหนาน้ำมัน ซุปขาวใส เสิร์ฟน้ำจิ้มสูตรพิเศษ</p>
+              <div class="card-footer"><span class="card-price">฿80</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80" alt="Fried Rice" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ข้าว</p>
+              <h3 class="card-title">ข้าวผัดปู</h3>
+              <p class="card-desc">ข้าวผัดปูเนื้อปูแท้ๆ ไข่เยิ้ม หอมหัวใหญ่ รสเค็มหวานกลมกล่อม</p>
+              <div class="card-footer"><span class="card-price">฿180</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80" alt="Boat Noodle" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">เส้น</p>
+              <h3 class="card-title">ก๋วยเตี๋ยวเรือ</h3>
+              <p class="card-desc">ก๋วยเตี๋ยวเรือน้ำเข้มข้นสูตรโบราณ ลูกชิ้น เนื้อตุ๋น เส้นเหนียวนุ่ม</p>
+              <div class="card-footer"><span class="card-price">฿60</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ของหวาน -->
+      <div class="tab-content" id="tab-dessert">
+        <div class="cards-grid fade-in-section">
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=400&q=80" alt="Mango Sticky Rice" />
+              <span class="card-badge">ขายดี</span>
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ของหวาน</p>
+              <h3 class="card-title">ข้าวเหนียวมะม่วง</h3>
+              <p class="card-desc">ข้าวเหนียวมูนหอมหวาน มะม่วงน้ำดอกไม้สุกหวานฉ่ำ กะทิสดราดหน้า</p>
+              <div class="card-footer"><span class="card-price">฿120</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=400&q=80" alt="Tub Tim Grob" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ของหวาน</p>
+              <h3 class="card-title">ทับทิมกรอบ</h3>
+              <p class="card-desc">ทับทิมกรอบแป้งฝรั่งสีแดงสวย ราดกะทิสดเย็นๆ ใส่ลูกชิดหอม</p>
+              <div class="card-footer"><span class="card-price">฿80</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80" alt="Khanom Krok" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ของหวาน</p>
+              <h3 class="card-title">ขนมครก</h3>
+              <p class="card-desc">ขนมครกแป้งมะพร้าวสูตรโบราณ หน้าหวานมัน กรอบนอกนุ่มใน</p>
+              <div class="card-footer"><span class="card-price">฿60</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="Bua Loy" />
+            </div>
+            <div class="card-body">
+              <p class="card-cat">ของหวาน</p>
+              <h3 class="card-title">บัวลอยไข่หวาน</h3>
+              <p class="card-desc">บัวลอยหลากสี ลอยในน้ำขิงอุ่นหอม ใส่ไข่ไก่ หวานอ่อนๆ ช่วยอุ่นใจ</p>
+              <div class="card-footer"><span class="card-price">฿70</span><button class="card-btn">สั่งเลย</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: CAFÉ SECTION ===== -->
+  <section id="cafe">
+    <div class="container">
+      <div class="cafe-grid fade-in-section">
+        <div>
+          <p class="section-label" style="color:var(--gold-light)">คาเฟ่</p>
+          <h2 class="section-title" style="color:var(--white)">มุมพักใจ<br/>สไตล์ไทย</h2>
+          <div class="divider"></div>
+          <p class="section-desc">นอกจากอาหารไทย เรายังมีคาเฟ่สไตล์โมเดิร์นไทย พร้อมเครื่องดื่มและของหวานคัดพิเศษ</p>
+          <br/>
+          <div class="cafe-drinks">
+            <div class="cafe-card">
+              <div class="cafe-card-icon">🧋</div>
+              <h4>ชาไทยพรีเมียม</h4>
+              <p>ชาไทยชงสด หอมเข้มข้น ราดนมข้น</p>
+            </div>
+            <div class="cafe-card">
+              <div class="cafe-card-icon">☕</div>
+              <h4>กาแฟโบราณ</h4>
+              <p>กาแฟสดคั่วเอง กลิ่นหอมเต็มคำ</p>
+            </div>
+            <div class="cafe-card">
+              <div class="cafe-card-icon">🥤</div>
+              <h4>น้ำผลไม้สด</h4>
+              <p>ผลไม้ไทยฤดูกาล ปั่นสดทุกแก้ว</p>
+            </div>
+            <div class="cafe-card">
+              <div class="cafe-card-icon">🍰</div>
+              <h4>เบเกอรี่ไทย</h4>
+              <p>ขนมไทยและเบเกอรี่ฟิวชั่นทุกวัน</p>
+            </div>
+          </div>
+          <br/>
+          <a href="#footer" class="btn-primary" style="margin-top:1.5rem">จองโต๊ะวันนี้</a>
+        </div>
+        <div class="cafe-image">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="Café interior" />
+          <div class="cafe-image-tag">เปิด 08:00 – 22:00 น.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">อร่ามตา</div>
+          <p class="footer-tagline">ARAMTA Thai Kitchen & Café — รสชาติไทยแท้<br/>ที่คุณจะไม่ลืม</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn">f</a>
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">🐦</a>
+            <a href="#" class="social-btn">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>เมนู</h5>
+          <ul>
+            <li>อาหารจานหลัก</li>
+            <li>ซุปและต้ม</li>
+            <li>ของหวาน</li>
+            <li>เครื่องดื่ม</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>เกี่ยวกับเรา</h5>
+          <ul>
+            <li>ประวัติร้าน</li>
+            <li>ทีมเชฟ</li>
+            <li>รางวัล</li>
+            <li>ข่าวสาร</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>ติดต่อ</h5>
+          <ul>
+            <li>📍 สุขุมวิท 39 กรุงเทพฯ</li>
+            <li>📞 02-123-4567</li>
+            <li>✉️ hello@thongdee.th</li>
+            <li>เปิดทุกวัน 08:00–22:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">©68073536 Woraporn ARAMTA Thai Kitchen & Café. All rights reserved.</p>
+        <p class="footer-credits">Made with ❤️ for ICT12267 Web Development</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP BUTTON ===== -->
+  <button id="back-to-top" title="Back to top">↑</button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Tab switching
+    function switchTab(name) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Sticky nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backToTop.classList.add('visible');
+      else backToTop.classList.remove('visible');
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+    // Close menu on link click
+    document.querySelectorAll('#nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav-links').classList.remove('open');
+      });
+    });
+
+    // Scroll fade-in animation
+    const fadeEls = document.querySelectorAll('.fade-in-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
